@@ -2,14 +2,14 @@
   "schema": "qrscan-php-stage/1",
   "engine": {
     "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
-    "revision": "8eb984ad77c1b2320a77507557fedb276f50e289"
+    "revision": "4e48e3fefa3a5d2e2b706f24b39cddc58ce4518f"
   },
   "files": {
     ".gitattributes": "9463159d54a9d6d9650c0e694364208fbf6f974f6e1450f6681d441323188b60",
-    ".github/workflows/tests.yml": "c369220f18a3f4ae033a026c71a31b5824b3273b6590bb916545e7063aabfd0a",
+    ".github/workflows/tests.yml": "e2b334221880acabab6ac73f4eb06348493e8e0939c09a4d79c836eb5284b19f",
     ".gitignore": "2364b80a89a9d6a70a26bf59e16c0b0679ff387c806d9d934566c5ed5c6b4229",
     "LICENSE": "f4d433b564117e27b6aaf8f2902f2200368f57bb2d8286129c2f1774c000295a",
-    "README.md": "d1a8a49a1a70c10cf617443e6521c81125672b57bcc6faa72e3ce7b4eb438ed1",
+    "README.md": "325ec27ea76b2eec6dde2dcdecddb9c3954d4f11744a5b505fe8142ff5065551",
     "composer.json": "b35d3e1fd836b1e066d25b2a7205744f6e5ee6397ff2877742841d3c5c3cf274",
     "composer.lock": "013e0b9ea0e79e60e263e7eab491002b6a8d43fe9a91be31580d15422e596c8c",
     "phpunit.xml.dist": "921fe5947b205d81bbd0270b4d456b3bd2a9bb79fb7d52b2437c06bc43e5d3c0",
@@ -22,7 +22,7 @@
     "src/Profile.php": "4298c17e221c518b00887549f4e93255e8fbaffb36d67ccf831a7076e56484a8",
     "src/Report.php": "5067d6987e407958d8dcad0fd2055018ad0f1972af011676b97f13d0ff67fae0",
     "src/Scanner.php": "e25dc2788d4fad03fb0be9e9ff8a4e18f8b42bbe51de7d34980d6a7c77fb7129",
-    "tests/ScannerTest.php": "44d80589226f90e203fbb06e308a91b4769c8fd3cd4c5627cae7fbd498486bb0",
+    "tests/ScannerTest.php": "64b70994394bae39ffd8fd503501e6003dbee25b7868dabc4a6cb7a5982f73c7",
     "tests/fixtures/clean/gen_v5_q.png": "1dc399cad19623a145b20251cf1c0da42ea4f54fd79871a4dd796c9554822dd6",
     "tests/fixtures/symbology/mixed-code128-qr.png": "c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8"
   }
