@@ -2,15 +2,15 @@
   "schema": "qrscan-php-stage/1",
   "engine": {
     "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
-    "revision": "9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a"
+    "revision": "d835ee1999b4aa9395fb40041c5c0133eb40403d"
   },
   "files": {
     ".gitattributes": "9463159d54a9d6d9650c0e694364208fbf6f974f6e1450f6681d441323188b60",
-    ".github/workflows/tests.yml": "fbbad6e07b68c8ec0f8113ed621a419867eb9ef20fc4e4aeaf598d7900af5237",
+    ".github/workflows/tests.yml": "7adb317d2b03976fb173788ae94f8aff8928bb070c3a64220f439e2b50bd0292",
     ".gitignore": "2364b80a89a9d6a70a26bf59e16c0b0679ff387c806d9d934566c5ed5c6b4229",
     "LICENSE": "f4d433b564117e27b6aaf8f2902f2200368f57bb2d8286129c2f1774c000295a",
-    "README.md": "42f8fc343c5135a46feac86e8e27b0e7a4f04a040aa445fa44be83eb02dc2b21",
-    "composer.json": "e6587a7317c6d61b38030c4d313ae48070a0e1af13eb7c428519052917bf4fb5",
+    "README.md": "7ed91d49d46d0ec5440d5cec074743bd90d8871d5dfcdf9de34528b44a11befa",
+    "composer.json": "ec6ebda9c9aee3ba70b3955fb34ce5090188c7eeb39fedf47828024d87e67d9c",
     "composer.lock": "013e0b9ea0e79e60e263e7eab491002b6a8d43fe9a91be31580d15422e596c8c",
     "phpunit.xml.dist": "921fe5947b205d81bbd0270b4d456b3bd2a9bb79fb7d52b2437c06bc43e5d3c0",
     "src/Exception/BinaryNotFound.php": "e97abb36b4d96f410c12fa8507a3db1f23d512b49a5b4daec31027cdf6460ac7",
