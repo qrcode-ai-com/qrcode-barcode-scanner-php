@@ -18,14 +18,14 @@ composer require qrcode-ai-com/qrcode-barcode-scanner
 ```
 
 The package works with `qrscan` 0.13.0 and every later 0.x release: a newer engine needs no newer
-package. The first version is 0.11.0.
+package.
 
 ## What you need
 
 - PHP 8.2 or later, with `proc_open` enabled. Some shared hosts disable it: the package then
   throws `ProcessUnavailable`.
 - The `qrscan` command, version 0.13.0 or later, installed separately. The
-  [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/d835ee1999b4aa9395fb40041c5c0133eb40403d/distribution/README.md) lists the routes: Homebrew, Scoop, the
+  [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/86d77fb088d5658ec316c7c0e06f5ad9815f3954/distribution/README.md) lists the routes: Homebrew, Scoop, the
   Debian and RPM packages, the AUR, `cargo install`, the release archives and the container
   image. This package never downloads it.
 
@@ -36,11 +36,24 @@ brew install qrcode-ai-com/tap/qrscan
 cargo install qrcode-barcode-scanner-cli --locked
 ```
 
-Windows, Debian, Arch, Fedora and containers are [below](#install-qrscan-on-your-system).
+On a Linux server without Homebrew or Rust, take the program from the [release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases).
+For an ARM64 server, write `aarch64` in place of `x86_64`:
+
+```sh
+V=0.15.0
+T=x86_64-unknown-linux-gnu
+curl -fsSL "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$V/qrcode-barcode-scanner-cli-$V-$T.tar.gz" | tar -xz
+sudo install "qrcode-barcode-scanner-cli-$V-$T/qrscan" /usr/local/bin/
+```
+
+The [archive guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/cli/README.md#download-and-verify) checks its SHA-256 first.
+
+Windows, Debian, Arch, Fedora and containers are [below](#install-qrscan-on-your-system). `qrscan --version` shows that
+the command is ready.
 
 ## Scan an image
 
-Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
+Download this sample picture of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
 curl -fsSL -o label.jpg \
@@ -73,10 +86,11 @@ qr_code "https://qrc-ai.com/76xMa"
 code128 "STOCK-4827"
 ```
 
-In a web page, print the text with `htmlspecialchars()` instead, for the same reason.
+`json_encode` writes accents as escapes such as `\u00e9`; `$code['content']['text']` holds the text as it is. In a web
+page, print it with `htmlspecialchars()` instead, for the same reason.
 
-An image without a code is not an error: `$report->found()` is `false` and nothing is thrown. Keep the
-text as a string: a product number can start with a zero.
+An image without a code is not an error: `$report->found()` is `false`, nothing is thrown, and this
+script prints nothing. Keep the text as a string: a product number can start with a zero.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -109,18 +123,18 @@ How do I read QR codes and barcodes from an image in PHP or Laravel, and what mu
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## Read five codes in one photo
+## Read five codes in one picture
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
 
-One call reads every code of a picture, whatever their formats. Download the photo under the name the script reads, and
+One call reads every code of a picture, whatever their formats. Download the picture under the name the script reads, and
 run it again:
 
 ```sh
@@ -136,13 +150,13 @@ ean13 "2400612002405"
 code128 "48120612"
 ```
 
-## When the photo holds no code
+## When the picture holds no code
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
 </p>
 
-This photo has nothing to read, and no exception is thrown. `isComplete()` tells a finished search from one that the time
+This picture has nothing to read, and no exception is thrown. `isComplete()` tells a finished search from one that the time
 limit cut:
 
 ```php
@@ -361,7 +375,7 @@ installed `qrscan` command and hand you its report.
 The package is written in the
 [engine repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/php) and copied to
 [its own repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php), which Packagist reads.
-[One script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/d835ee1999b4aa9395fb40041c5c0133eb40403d/scripts/stage-php-package.py) writes every file there, the
+[One script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/86d77fb088d5658ec316c7c0e06f5ad9815f3954/scripts/stage-php-package.py) writes every file there, the
 [test workflow](.github/workflows/) included, so send changes and
 [bug reports](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) to the engine repository.
 
