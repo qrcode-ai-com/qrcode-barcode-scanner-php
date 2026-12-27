@@ -25,7 +25,7 @@ package.
 - PHP 8.2 or later, with `proc_open` enabled. Some shared hosts disable it: the package then
   throws `ProcessUnavailable`.
 - The `qrscan` command, version 0.13.0 or later, installed separately. The
-  [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/86d77fb088d5658ec316c7c0e06f5ad9815f3954/distribution/README.md) lists the routes: Homebrew, Scoop, the
+  [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/6daeadbaa1bbfa5890ee7b396cd4541a1c24d6d7/distribution/README.md) lists the routes: Homebrew, Scoop, the
   Debian and RPM packages, the AUR, `cargo install`, the release archives and the container
   image. This package never downloads it.
 
@@ -93,6 +93,10 @@ An image without a code is not an error: `$report->found()` is `false`, nothing 
 script prints nothing. Keep the text as a string: a product number can start with a zero.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+In this film a few lines of PHP read a photo sent in a form and a folder of labels in five formats, in 37 seconds: [watch it on YouTube](https://www.youtube.com/watch?v=taqx5gRnKs8), with captions in 40 languages.
+
+[![Film: the letters PHP on a piano with red and white keys, beside a photo of a café table with a QR code](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/php.jpg?v=dec8a272f73a)](https://www.youtube.com/watch?v=taqx5gRnKs8)
 
 **The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
@@ -182,6 +186,14 @@ limit of the profile applies, and a busy machine can cut the scan short.
 
 `new Scanner('/path/to/qrscan')` uses a command that is not on `PATH`. For the GS1 retail mode, run
 the command yourself with `--retail mode1`, `mode2` or `mode3`: this package does not pass it on.
+
+Under cron, `PATH` is often only `/usr/bin:/bin`, so give full paths:
+`new Scanner('/usr/local/bin/qrscan')` in the script and, in the official PHP Docker image,
+`/usr/local/bin/php` on the crontab line:
+
+```text
+0 2 * * * /usr/local/bin/php /srv/app/scan.php >> /srv/app/scan.log 2>&1
+```
 
 ## Read the report
 
@@ -366,7 +378,13 @@ against the oldest engine the package accepts.
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-dark.png?v=1e987f0ab278"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-light.png?v=2262d66bee6b" alt="" width="24" height="24" align="absmiddle"></picture> Command line | [`qrscan`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line) | One command, one JSON report |
 
 The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages start the
-installed `qrscan` command and hand you its report.
+installed `qrscan` command and hand you its report. Packages also exist for
+[.NET](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner),
+[Ruby](https://rubygems.org/gems/qrcode-barcode-scanner),
+[Flutter](https://pub.dev/packages/qr_barcode_scanner),
+[Swift](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift),
+[Android](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) and
+[Deno](https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner).
 
 <sub>Language and platform names and logos belong to their owners. They identify a runtime or a destination and imply no endorsement.</sub>
 
@@ -375,7 +393,7 @@ installed `qrscan` command and hand you its report.
 The package is written in the
 [engine repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/php) and copied to
 [its own repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php), which Packagist reads.
-[One script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/86d77fb088d5658ec316c7c0e06f5ad9815f3954/scripts/stage-php-package.py) writes every file there, the
+[One script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/6daeadbaa1bbfa5890ee7b396cd4541a1c24d6d7/scripts/stage-php-package.py) writes every file there, the
 [test workflow](.github/workflows/) included, so send changes and
 [bug reports](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) to the engine repository.
 
@@ -388,10 +406,10 @@ Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode
 
 ## Source license
 
-Project-authored scanner code and documentation in this checkout are available under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). You may use, modify and redistribute this source in open-source or proprietary applications, including commercial products, while preserving the copyright and permission notice. Thibaut Mélen & Nicolas Cella develop QR Code AI at SuperNovae Studio.
+The code and documentation written for this project are available under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). You may use, modify and redistribute them in open-source or proprietary applications, including commercial products, while preserving the copyright and permission notice. Thibaut Mélen & Nicolas Cella develop QR Code AI at SuperNovae Studio.
 
 Retained third-party code, dependencies, artwork and test data keep their own licenses and notices. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains these component boundaries; the project license does not assign a license to an unrelated platform or service.
 
-Published archives retain the license shipped with their version. A pinned engine, adapter or bundle may therefore have different terms from this working source. Read its packaged license and the [license history](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/license-history.mdx) before reuse. The source change does not replace an archive or publish a new version.
+Published archives retain the license shipped with their version, and the engine a package installs or contains can have other terms than the package itself. Read the license files of the version you install; the [license history](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/license-history.mdx) covers the older ones.
 
 <!-- /qrscan-source-license:v1 -->
