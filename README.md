@@ -25,7 +25,7 @@ package.
 - PHP 8.2 or later, with `proc_open` enabled. Some shared hosts disable it: the package then
   throws `ProcessUnavailable`.
 - The `qrscan` command, version 0.13.0 or later, installed separately. The
-  [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/6daeadbaa1bbfa5890ee7b396cd4541a1c24d6d7/distribution/README.md) lists the routes: Homebrew, Scoop, the
+  [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/12469ca8da1935623631f0841ce4ad2788589b1b/distribution/README.md) lists the routes: Homebrew, Scoop, the
   Debian and RPM packages, the AUR, `cargo install`, the release archives and the container
   image. This package never downloads it.
 
@@ -138,8 +138,8 @@ How do I read QR codes and barcodes from an image in PHP or Laravel, and what mu
   </a>
 </p>
 
-One call reads every code of a picture, whatever their formats. Download the picture under the name the script reads, and
-run it again:
+One call reads the QR codes and barcodes of a picture, whatever their formats. Download the picture under the name
+the script reads, and run it again:
 
 ```sh
 curl -fsSL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
@@ -393,7 +393,7 @@ installed `qrscan` command and hand you its report. Packages also exist for
 The package is written in the
 [engine repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/php) and copied to
 [its own repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php), which Packagist reads.
-[One script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/6daeadbaa1bbfa5890ee7b396cd4541a1c24d6d7/scripts/stage-php-package.py) writes every file there, the
+[One script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/12469ca8da1935623631f0841ce4ad2788589b1b/scripts/stage-php-package.py) writes every file there, the
 [test workflow](.github/workflows/) included, so send changes and
 [bug reports](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) to the engine repository.
 
