@@ -25,7 +25,7 @@ package.
 - PHP 8.2 or later, with `proc_open` enabled. Some shared hosts disable it: the package then
   throws `ProcessUnavailable`.
 - The `qrscan` command, version 0.13.0 or later, installed separately. The
-  [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/12469ca8da1935623631f0841ce4ad2788589b1b/distribution/README.md) lists the routes: Homebrew, Scoop, the
+  [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/772178e2e4ff4c44162c36f06a2679b06589d509/distribution/README.md) lists the routes: Homebrew, Scoop, the
   Debian and RPM packages, the AUR, `cargo install`, the release archives and the container
   image. This package never downloads it.
 
@@ -40,7 +40,7 @@ On a Linux server without Homebrew or Rust, take the program from the [release](
 For an ARM64 server, write `aarch64` in place of `x86_64`:
 
 ```sh
-V=0.15.0
+V=0.16.0
 T=x86_64-unknown-linux-gnu
 curl -fsSL "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$V/qrcode-barcode-scanner-cli-$V-$T.tar.gz" | tar -xz
 sudo install "qrcode-barcode-scanner-cli-$V-$T/qrscan" /usr/local/bin/
@@ -393,7 +393,7 @@ installed `qrscan` command and hand you its report. Packages also exist for
 The package is written in the
 [engine repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/php) and copied to
 [its own repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php), which Packagist reads.
-[One script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/12469ca8da1935623631f0841ce4ad2788589b1b/scripts/stage-php-package.py) writes every file there, the
+[One script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/772178e2e4ff4c44162c36f06a2679b06589d509/scripts/stage-php-package.py) writes every file there, the
 [test workflow](.github/workflows/) included, so send changes and
 [bug reports](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) to the engine repository.
 
